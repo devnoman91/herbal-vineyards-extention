@@ -1,0 +1,87 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration
+
+# The version of APIs your extension will receive. Learn more:
+# https://shopify.dev/docs/api/usage/versioning
+api_version = "2025-10"
+
+[[extensions]]
+name = "reviews"
+handle = "reviews"
+type = "ui_extension"
+uid = "215866af-0d9c-449a-9277-0c1a538fb105bedc6e28"
+
+# Controls where in Shopify your extension will be injected,
+# and the file that contains your extension’s source code. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/extension-targets-overview
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+# Gives your extension access to directly query Shopify’s storefront API.
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#api-access
+api_access = true
+
+# Gives your extension access to make external network calls, using the
+# JavaScript `fetch()` API. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#network-access
+# network_access = true
+
+# Loads metafields on checkout resources, including the cart,
+# products, customers, and more. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#metafields
+
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_key"
+# [[extensions.metafields]]
+# namespace = "my_namespace"
+# key = "my_other_key"
+
+# Defines settings that will be collected from merchants installing
+# your extension. Learn more:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration#settings-definition
+
+[extensions.settings]
+
+# ---- Review 1
+[[extensions.settings.fields]]
+key = "review_1_text"
+type = "multi_line_text_field"
+name = "Review 1 Text"
+
+
+[[extensions.settings.fields]]
+key = "review_1_author"
+type = "single_line_text_field"
+name = "Review 1 Author"
+
+
+# ---- Review 2
+[[extensions.settings.fields]]
+key = "review_2_text"
+type = "multi_line_text_field"
+name = "Review 2 Text"
+
+
+[[extensions.settings.fields]]
+key = "review_2_author"
+type = "single_line_text_field"
+name = "Review 2 Author"
+
+
+
+# ---- Review 3
+[[extensions.settings.fields]]
+key = "review_3_text"
+type = "multi_line_text_field"
+name = "Review 3 Text"
+
+[[extensions.settings.fields]]
+key = "review_3_author"
+type = "single_line_text_field"
+name = "Review 3 Author"
+default = "Morgan K"
+
